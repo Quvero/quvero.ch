@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QUVERO — IMS-Implementierungsleitfaden für Schweizer KMU</title>
+<meta name="description" content="Der erste praxistaugliche IMS-Leitfaden mit Schweizer Rechtsrahmen. ISO 9001:2026, ISO 14001:2026, ISO 45001. Aus der Perspektive eines Lead Auditors.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --blau:#1A5276;
+  --blau-hell:#D6EAF8;
+  --blau-mid:#2471A3;
+  --orange:#D35400;
+  --orange-hell:#FDEBD0;
+  --grau:#566573;
+  --grau-hell:#F4F6F7;
+  --grau-border:#E5E8EC;
+  --dunkel:#17202A;
+  --weiss:#FFFFFF;
+  --gruen:#1E8449;
+  --gruen-hell:#EAFAF1;
+  --serif:'DM Serif Display',Georgia,serif;
+  --sans:'DM Sans',system-ui,sans-serif;
+  --max:1100px;
+  --r:10px;
+}
+
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);font-size:17px;line-height:1.7;color:var(--dunkel);background:var(--weiss);-webkit-font-smoothing:antialiased}
+
+a{color:var(--blau);text-decoration:none}
+a:hover{text-decoration:underline}
+
+.container{max-width:var(--max);margin:0 auto;padding:0 24px}
+
+/* ── NAV ──────────────────────────────────────────────────────── */
+nav{
+  position:sticky;top:0;z-index:100;
+  background:rgba(255,255,255,0.96);
+  border-bottom:1px solid var(--grau-border);
+  padding:14px 0;
+  backdrop-filter:blur(8px);
+}
+.nav-inner{
+  max-width:var(--max);margin:0 auto;padding:0 24px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.nav-logo{
+  font-family:var(--serif);font-size:22px;color:var(--blau);
+  letter-spacing:-0.5px;
+}
+.nav-tagline{
+  font-size:12px;color:var(--grau);margin-top:-2px;
+  letter-spacing:0.05em;
+}
+.nav-cta{
+  background:var(--blau);color:var(--weiss);
+  padding:9px 22px;border-radius:var(--r);
+  font-size:14px;font-weight:500;
+  transition:background 0.15s;
+  white-space:nowrap;
+}
+.nav-cta:hover{background:var(--blau-mid);text-decoration:none}
+
+/* ── HERO ─────────────────────────────────────────────────────── */
+.hero{
+  padding:90px 0 80px;
+  border-bottom:1px solid var(--grau-border);
+  position:relative;
+  overflow:hidden;
+}
+.hero::before{
+  content:'';
+  position:absolute;top:0;right:0;
+  width:420px;height:420px;
+  background:var(--blau-hell);
+  border-radius:50%;
+  opacity:0.35;
+  transform:translate(30%, -30%);
+  pointer-events:none;
+}
+.hero-badge{
+  display:inline-block;
+  background:var(--orange-hell);
+  color:var(--orange);
+  font-size:13px;font-weight:500;
+  padding:5px 14px;border-radius:999px;
+  margin-bottom:24px;
+  border:1px solid rgba(211,84,0,0.2);
+}
+.hero h1{
+  font-family:var(--serif);
+  font-size:clamp(36px,5vw,58px);
+  line-height:1.12;
+  color:var(--dunkel);
+  max-width:740px;
+  margin-bottom:22px;
+  letter-spacing:-1px;
+}
+.hero h1 em{
+  font-style:italic;color:var(--blau);
+}
+.hero-lead{
+  font-size:18px;color:var(--grau);
+  max-width:600px;
+  line-height:1.65;
+  margin-bottom:36px;
+  font-weight:300;
+}
+.hero-actions{
+  display:flex;gap:14px;flex-wrap:wrap;align-items:center;
+  margin-bottom:52px;
+}
+.btn-primary{
+  background:var(--blau);color:var(--weiss);
+  padding:14px 32px;border-radius:var(--r);
+  font-size:16px;font-weight:500;
+  transition:background 0.15s,transform 0.1s;
+  display:inline-block;
+}
+.btn-primary:hover{background:var(--blau-mid);text-decoration:none;transform:translateY(-1px)}
+.btn-primary:active{transform:translateY(0)}
+.btn-secondary{
+  background:transparent;color:var(--blau);
+  padding:14px 28px;border-radius:var(--r);
+  font-size:16px;font-weight:500;
+  border:1.5px solid var(--blau);
+  transition:background 0.15s;
+  display:inline-block;
+}
+.btn-secondary:hover{background:var(--blau-hell);text-decoration:none}
+
+.hero-trust{
+  display:flex;gap:28px;flex-wrap:wrap;
+  font-size:14px;color:var(--grau);
+}
+.trust-item{display:flex;align-items:center;gap:8px}
+.trust-icon{
+  width:20px;height:20px;
+  background:var(--gruen-hell);
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+}
+.trust-icon svg{width:11px;height:11px;stroke:var(--gruen);fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+
+/* ── NORMEN-BANNER ────────────────────────────────────────────── */
+.normen-banner{
+  background:var(--blau);
+  padding:20px 0;
+}
+.normen-inner{
+  max-width:var(--max);margin:0 auto;padding:0 24px;
+  display:flex;gap:0;align-items:stretch;
+  flex-wrap:wrap;
+}
+.norm-pill{
+  flex:1;min-width:200px;
+  text-align:center;padding:12px 20px;
+  border-right:1px solid rgba(255,255,255,0.15);
+  color:white;
+}
+.norm-pill:last-child{border-right:none}
+.norm-title{font-size:15px;font-weight:500;margin-bottom:2px}
+.norm-sub{font-size:12px;opacity:0.7}
+.norm-badge{
+  display:inline-block;
+  background:var(--orange);
+  font-size:10px;font-weight:500;
+  padding:2px 8px;border-radius:999px;
+  margin-left:6px;vertical-align:middle;
+}
+
+/* ── WARUM ────────────────────────────────────────────────────── */
+.section{padding:80px 0}
+.section-label{
+  font-size:12px;font-weight:500;letter-spacing:0.1em;
+  text-transform:uppercase;color:var(--orange);
+  margin-bottom:12px;
+}
+.section-title{
+  font-family:var(--serif);
+  font-size:clamp(28px,3.5vw,42px);
+  line-height:1.2;color:var(--dunkel);
+  margin-bottom:16px;letter-spacing:-0.5px;
+}
+.section-lead{
+  font-size:17px;color:var(--grau);max-width:580px;
+  line-height:1.65;margin-bottom:52px;font-weight:300;
+}
+
+.pain-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:24px;
+}
+.pain-card{
+  background:var(--grau-hell);
+  border-radius:var(--r);
+  padding:28px;
+  border:1px solid var(--grau-border);
+}
+.pain-q{
+  font-size:16px;font-weight:500;color:var(--dunkel);
+  margin-bottom:10px;line-height:1.4;
+}
+.pain-a{
+  font-size:15px;color:var(--grau);line-height:1.6;
+}
+.pain-a strong{color:var(--blau);font-weight:500}
+
+/* ── PRODUKTE ─────────────────────────────────────────────────── */
+.produkte{background:var(--grau-hell);border-top:1px solid var(--grau-border);border-bottom:1px solid var(--grau-border)}
+
+.produkt-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+  gap:24px;
+}
+.produkt-card{
+  background:var(--weiss);
+  border-radius:var(--r);
+  border:1.5px solid var(--grau-border);
+  padding:32px;
+  position:relative;
+  transition:border-color 0.15s,transform 0.15s;
+}
+.produkt-card:hover{border-color:var(--blau);transform:translateY(-2px)}
+.produkt-card.featured{
+  border-color:var(--blau);
+  border-width:2px;
+}
+.featured-badge{
+  position:absolute;top:-13px;left:50%;transform:translateX(-50%);
+  background:var(--blau);color:white;
+  font-size:12px;font-weight:500;
+  padding:4px 16px;border-radius:999px;
+  white-space:nowrap;
+}
+.produkt-icon{
+  width:44px;height:44px;
+  background:var(--blau-hell);border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  margin-bottom:18px;
+}
+.produkt-icon svg{width:22px;height:22px;stroke:var(--blau);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.produkt-name{font-size:18px;font-weight:500;color:var(--dunkel);margin-bottom:6px}
+.produkt-desc{font-size:15px;color:var(--grau);line-height:1.6;margin-bottom:20px}
+.produkt-features{list-style:none;margin-bottom:24px}
+.produkt-features li{
+  font-size:14px;color:var(--dunkel);
+  padding:5px 0;
+  padding-left:20px;
+  position:relative;
+}
+.produkt-features li::before{
+  content:'';position:absolute;left:0;top:12px;
+  width:8px;height:8px;border-radius:50%;
+  background:var(--blau);
+}
+.produkt-preis{
+  display:flex;align-items:baseline;gap:8px;
+  margin-bottom:20px;
+}
+.preis-zahl{font-size:32px;font-weight:500;color:var(--dunkel);font-family:var(--serif)}
+.preis-label{font-size:14px;color:var(--grau)}
+.preis-alt{font-size:14px;color:var(--grau);text-decoration:line-through}
+.produkt-btn{
+  display:block;text-align:center;
+  padding:12px;border-radius:8px;
+  font-size:15px;font-weight:500;
+  transition:background 0.15s;
+}
+.produkt-btn.primary{background:var(--blau);color:white}
+.produkt-btn.primary:hover{background:var(--blau-mid);text-decoration:none}
+.produkt-btn.secondary{background:var(--grau-hell);color:var(--blau);border:1.5px solid var(--grau-border)}
+.produkt-btn.secondary:hover{background:var(--blau-hell);text-decoration:none}
+
+/* ── INHALT ────────────────────────────────────────────────────── */
+.inhalt-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:60px;
+  align-items:start;
+}
+@media(max-width:720px){.inhalt-grid{grid-template-columns:1fr;gap:40px}}
+
+.inhalt-col-title{
+  font-size:14px;font-weight:500;color:var(--blau);
+  text-transform:uppercase;letter-spacing:0.08em;
+  margin-bottom:20px;padding-bottom:12px;
+  border-bottom:2px solid var(--blau);
+  display:inline-block;
+}
+.inhalt-list{list-style:none}
+.inhalt-list li{
+  padding:10px 0;
+  border-bottom:1px solid var(--grau-border);
+  font-size:15px;color:var(--dunkel);
+  display:flex;align-items:flex-start;gap:10px;
+  line-height:1.5;
+}
+.inhalt-list li:last-child{border-bottom:none}
+.inhalt-num{
+  min-width:22px;height:22px;
+  background:var(--blau);color:white;
+  border-radius:50%;font-size:11px;font-weight:500;
+  display:flex;align-items:center;justify-content:center;
+  margin-top:1px;flex-shrink:0;
+}
+.anhang-tag{
+  display:inline-block;
+  background:var(--blau-hell);color:var(--blau);
+  font-size:11px;font-weight:500;
+  padding:2px 8px;border-radius:4px;
+  margin-right:6px;flex-shrink:0;margin-top:2px;
+}
+
+/* ── UNTERSCHIED ──────────────────────────────────────────────── */
+.diff{background:var(--blau);padding:80px 0}
+.diff .section-label{color:rgba(255,255,255,0.6)}
+.diff .section-title{color:white}
+.diff .section-lead{color:rgba(255,255,255,0.75)}
+
+.diff-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:20px;
+}
+.diff-card{
+  background:rgba(255,255,255,0.08);
+  border:1px solid rgba(255,255,255,0.15);
+  border-radius:var(--r);
+  padding:28px;
+}
+.diff-icon{
+  width:40px;height:40px;
+  background:rgba(255,255,255,0.15);
+  border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+  margin-bottom:16px;
+}
+.diff-icon svg{width:20px;height:20px;stroke:white;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.diff-title{font-size:16px;font-weight:500;color:white;margin-bottom:8px}
+.diff-text{font-size:14px;color:rgba(255,255,255,0.7);line-height:1.6}
+
+/* ── AUTOR ────────────────────────────────────────────────────── */
+.autor-inner{
+  display:grid;
+  grid-template-columns:auto 1fr;
+  gap:40px;align-items:start;
+  max-width:720px;
+}
+@media(max-width:600px){.autor-inner{grid-template-columns:1fr}}
+.autor-avatar{
+  width:100px;height:100px;border-radius:50%;
+  background:var(--blau);
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--serif);font-size:36px;color:white;
+  flex-shrink:0;
+}
+.autor-name{font-size:22px;font-weight:500;color:var(--dunkel);margin-bottom:4px;font-family:var(--serif)}
+.autor-title{font-size:14px;color:var(--orange);font-weight:500;margin-bottom:16px;letter-spacing:0.02em}
+.autor-bio{font-size:16px;color:var(--grau);line-height:1.7;font-weight:300}
+.autor-tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.tag{
+  background:var(--grau-hell);color:var(--dunkel);
+  font-size:12px;font-weight:500;
+  padding:5px 12px;border-radius:999px;
+  border:1px solid var(--grau-border);
+}
+
+/* ── FAQ ──────────────────────────────────────────────────────── */
+.faq{background:var(--grau-hell);border-top:1px solid var(--grau-border)}
+.faq-list{max-width:720px}
+.faq-item{
+  border-bottom:1px solid var(--grau-border);
+  padding:22px 0;
+}
+.faq-q{font-size:16px;font-weight:500;color:var(--dunkel);margin-bottom:10px;cursor:pointer}
+.faq-a{font-size:15px;color:var(--grau);line-height:1.7}
+.faq-a strong{color:var(--dunkel);font-weight:500}
+
+/* ── CTA FINAL ────────────────────────────────────────────────── */
+.cta-final{
+  background:var(--dunkel);
+  padding:90px 0;text-align:center;
+}
+.cta-final .section-label{color:var(--orange)}
+.cta-final .section-title{color:white;max-width:600px;margin:0 auto 16px}
+.cta-final .section-lead{color:rgba(255,255,255,0.65);max-width:480px;margin:0 auto 40px}
+.cta-actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+
+/* ── FOOTER ───────────────────────────────────────────────────── */
+footer{
+  background:var(--dunkel);
+  border-top:1px solid rgba(255,255,255,0.08);
+  padding:30px 0;
+}
+.footer-inner{
+  max-width:var(--max);margin:0 auto;padding:0 24px;
+  display:flex;justify-content:space-between;align-items:center;
+  flex-wrap:wrap;gap:12px;
+}
+.footer-logo{font-family:var(--serif);font-size:18px;color:rgba(255,255,255,0.7)}
+.footer-text{font-size:13px;color:rgba(255,255,255,0.4)}
+.footer-links{display:flex;gap:20px}
+.footer-links a{font-size:13px;color:rgba(255,255,255,0.4);transition:color 0.15s}
+.footer-links a:hover{color:rgba(255,255,255,0.7);text-decoration:none}
+
+/* ── RESPONSIVE ───────────────────────────────────────────────── */
+@media(max-width:640px){
+  .hero{padding:60px 0 50px}
+  .nav-tagline{display:none}
+  .section{padding:56px 0}
+  .normen-inner{flex-direction:column}
+  .norm-pill{border-right:none;border-bottom:1px solid rgba(255,255,255,0.15);padding:10px 0}
+  .norm-pill:last-child{border-bottom:none}
+}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.hero h1,.hero-lead,.hero-actions,.hero-trust{animation:fadeUp 0.5s ease both}
+.hero-lead{animation-delay:0.08s}
+.hero-actions{animation-delay:0.16s}
+.hero-trust{animation-delay:0.24s}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <div>
+      <div class="nav-logo">QUVERO</div>
+      <div class="nav-tagline">aufbauen. prüfen. verbessern.</div>
+    </div>
+    <a href="#produkte" class="nav-cta">Jetzt kaufen</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-badge">Neu: ISO 9001:2026 & ISO 14001:2026 integriert</div>
+    <h1>Der IMS-Leitfaden, den <em>Schweizer KMU</em> wirklich gebraucht haben.</h1>
+    <p class="hero-lead">~130 Seiten. ISO 9001, 14001 und 45001 integriert. Mit Schweizer Rechtsrahmen — ArG, VUV, LRV, VeVA. Aus der Perspektive eines Lead Auditors. Ohne Normdeutsch.</p>
+    <div class="hero-actions">
+      <a href="#produkte" class="btn-primary">Bundle ansehen — CHF 289</a>
+      <a href="#inhalt" class="btn-secondary">Inhaltsverzeichnis</a>
+    </div>
+    <div class="hero-trust">
+      <span class="trust-item">
+        <span class="trust-icon"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></span>
+        Sofort-Download
+      </span>
+      <span class="trust-item">
+        <span class="trust-icon"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></span>
+        Update Version 2.0 (2027) kostenlos
+      </span>
+      <span class="trust-item">
+        <span class="trust-icon"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></span>
+        14 Tage Rückgaberecht
+      </span>
+      <span class="trust-item">
+        <span class="trust-icon"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></span>
+        CH-Rechtsrahmen integriert
+      </span>
+    </div>
+  </div>
+</section>
+
+<!-- NORMEN-BANNER -->
+<div class="normen-banner">
+  <div class="normen-inner">
+    <div class="norm-pill">
+      <div class="norm-title">ISO 9001:2026 <span class="norm-badge">NEU</span></div>
+      <div class="norm-sub">Qualitätsmanagement — September 2026</div>
+    </div>
+    <div class="norm-pill">
+      <div class="norm-title">ISO 14001:2026 <span class="norm-badge">NEU</span></div>
+      <div class="norm-sub">Umweltmanagement — April 2026</div>
+    </div>
+    <div class="norm-pill">
+      <div class="norm-title">ISO 45001:2018</div>
+      <div class="norm-sub">Arbeitssicherheit — stabil bis ~2027</div>
+    </div>
+    <div class="norm-pill">
+      <div class="norm-title">Harmonized Structure</div>
+      <div class="norm-sub">Alle drei Normen integriert</div>
+    </div>
+  </div>
+</div>
+
+<!-- WARUM -->
+<section class="section">
+  <div class="container">
+    <div class="section-label">Das Problem</div>
+    <h2 class="section-title">Was bisher fehlt — und warum das teuer wird.</h2>
+    <p class="section-lead">Wer in der Schweiz ein IMS einführt, findet jede Menge internationaler Leitfäden. Aber keinen, der ArGV 3, VeVA oder die SUVA-Branchenlösungen wirklich kennt.</p>
+    <div class="pain-grid">
+      <div class="pain-card">
+        <div class="pain-q">«Ich finde keine Schweizer Grundlage — nur deutsches Material.»</div>
+        <div class="pain-a">Deutsche Leitfäden kennen das Schweizer Arbeitsgesetz, die VeVA oder die EKAS-Richtlinien nicht. Wer sie blind übernimmt, baut <strong>auf falschen Rechtsvoraussetzungen</strong>.</div>
+      </div>
+      <div class="pain-card">
+        <div class="pain-q">«Externe Beratung kostet CHF 15'000+. Das ist ausserhalb unseres Budgets.»</div>
+        <div class="pain-a">Für viele KMU ist ein vollständiges Beratungsmandat nicht realistisch. Dieser Leitfaden gibt Ihnen <strong>die Struktur und das Wissen</strong>, um das IMS intern aufzubauen.</div>
+      </div>
+      <div class="pain-card">
+        <div class="pain-q">«Die Normrevision 2026 verunsichert uns. Was ändert sich wirklich?»</div>
+        <div class="pain-a">Anhang F enthält die vollständige <strong>farbkodierte Gegenüberstellung 2015 → 2026</strong> für beide Normen — nur die echten Änderungen, keine Normtext-Wüste.</div>
+      </div>
+      <div class="pain-card">
+        <div class="pain-q">«Ich weiss nicht, was der Auditor wirklich prüft.»</div>
+        <div class="pain-a">Jedes Kapitel endet mit einer Audit-Box aus der Lead-Auditor-Perspektive: <strong>Was wird geprüft — und was fliegt als Nichtkonformität.</strong></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUKTE -->
+<section class="section produkte" id="produkte">
+  <div class="container">
+    <div class="section-label">Produkte</div>
+    <h2 class="section-title">Wählen Sie Ihr Paket.</h2>
+    <p class="section-lead">Alle Produkte als Sofortdownload. Käufer der aktuellen Version erhalten Version 2.0 (2027) kostenlos.</p>
+    <div class="produkt-grid">
+
+      <!-- Formulare -->
+      <div class="produkt-card">
+        <div class="produkt-icon">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+        </div>
+        <div class="produkt-name">IMS-Musterformulare</div>
+        <div class="produkt-desc">Excel-Arbeitsmappe mit 7 sofort einsetzbaren Sheets — CH-Rechtsgrundlagen vorausgefüllt, Mustereinträge anpassbar.</div>
+        <ul class="produkt-features">
+          <li>IMS-Dashboard (Managementreview-Input)</li>
+          <li>Rechtsregister (10 CH-Gesetze vorausgefüllt)</li>
+          <li>Kompetenzmatrix + Schulungsnachweise</li>
+          <li>NKV-Formular mit Ursachenanalyse</li>
+          <li>Umweltaspekte mit Bewertungsformel</li>
+          <li>Ziele- und Massnahmenplan</li>
+          <li>Internes Audit-Programm</li>
+        </ul>
+        <div class="produkt-preis">
+          <span class="preis-zahl">CHF 89</span>
+          <span class="preis-label">/ einmalig</span>
+        </div>
+        <a href="https://www.digistore24.com/product/IHRE-PRODUKT-ID" class="produkt-btn secondary">Formulare kaufen</a>
+      </div>
+
+      <!-- Leitfaden -->
+      <div class="produkt-card">
+        <div class="produkt-icon">
+          <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        </div>
+        <div class="produkt-name">IMS-Implementierungsleitfaden</div>
+        <div class="produkt-desc">~130 Seiten, 13 Kapitel, 11 Anhänge, 10 Grafiken. ISO 9001:2026, 14001:2026, 45001 integriert. PDF + Word.</div>
+        <ul class="produkt-features">
+          <li>Kapitel 1–12: Implementierungsprozess</li>
+          <li>Kapitel 13: Reifegradmodell + Selbstcheck</li>
+          <li>Anhang F: Normtext-Delta 2015→2026</li>
+          <li>Anhang G: Fallbeispiel Muster AG</li>
+          <li>Anhang H: Gefährdungsermittlung CH</li>
+          <li>38 Musterfragen internes Audit</li>
+          <li>Managementreview Musterprotokoll</li>
+        </ul>
+        <div class="produkt-preis">
+          <span class="preis-zahl">CHF 249</span>
+          <span class="preis-label">/ einmalig</span>
+        </div>
+        <a href="https://www.digistore24.com/product/IHRE-PRODUKT-ID" class="produkt-btn secondary">Leitfaden kaufen</a>
+      </div>
+
+      <!-- Bundle -->
+      <div class="produkt-card featured">
+        <div class="featured-badge">Empfohlen — Meistgewählt</div>
+        <div class="produkt-icon" style="background:#1A5276">
+          <svg viewBox="0 0 24 24" style="stroke:white"><path d="M20 7H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+        </div>
+        <div class="produkt-name">Bundle: Leitfaden + Formulare</div>
+        <div class="produkt-desc">Alles zusammen — Leitfaden (~130 S.) und alle 7 Excel-Formulare in einem Download. Sie sparen CHF 49.</div>
+        <ul class="produkt-features">
+          <li>Alles aus dem Leitfaden</li>
+          <li>Alle 7 Excel-Musterformulare</li>
+          <li>Updates 12 Monate inklusive</li>
+          <li>Version 2.0 (2027) kostenlos</li>
+          <li>Sofortdownload nach Zahlung</li>
+        </ul>
+        <div class="produkt-preis">
+          <span class="preis-zahl">CHF 289</span>
+          <span class="preis-label">/ einmalig</span>
+          <span class="preis-alt">CHF 338</span>
+        </div>
+        <a href="https://www.digistore24.com/product/IHRE-BUNDLE-ID" class="produkt-btn primary">Bundle kaufen — CHF 289</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- INHALT -->
+<section class="section" id="inhalt">
+  <div class="container">
+    <div class="section-label">Inhaltsverzeichnis</div>
+    <h2 class="section-title">Was Sie Seite für Seite erwartet.</h2>
+    <p class="section-lead">Der Leitfaden folgt dem Implementierungsprozess — nicht der Normstruktur. So wie ein IMS-Beauftragter denkt, nicht wie eine ISO-Norm nummeriert.</p>
+    <div class="inhalt-grid">
+      <div>
+        <div class="inhalt-col-title">13 Kapitel</div>
+        <ul class="inhalt-list">
+          <li><span class="inhalt-num">1</span>Was ist ein IMS — und was nicht</li>
+          <li><span class="inhalt-num">2</span>Normen 2026: Was sich wirklich ändert</li>
+          <li><span class="inhalt-num">3</span>Voraussetzungen und Projektplanung</li>
+          <li><span class="inhalt-num">4</span>Kontext der Organisation (HS Kap. 4)</li>
+          <li><span class="inhalt-num">5</span>Führung und Verpflichtung (HS Kap. 5)</li>
+          <li><span class="inhalt-num">6</span>Risiken, Chancen und Compliance CH</li>
+          <li><span class="inhalt-num">7</span>Unterstützung (HS Kap. 7)</li>
+          <li><span class="inhalt-num">8</span>Betrieb (HS Kap. 8)</li>
+          <li><span class="inhalt-num">9</span>Bewertung der Leistung (HS Kap. 9)</li>
+          <li><span class="inhalt-num">10</span>Verbesserung (HS Kap. 10)</li>
+          <li><span class="inhalt-num">11</span>Der Weg zur Zertifizierung</li>
+          <li><span class="inhalt-num">12</span>IMS im laufenden Betrieb</li>
+          <li><span class="inhalt-num">13</span>IMS-Reifegradmodell + Selbstcheck</li>
+        </ul>
+      </div>
+      <div>
+        <div class="inhalt-col-title">11 Anhänge</div>
+        <ul class="inhalt-list">
+          <li><span class="anhang-tag">A</span>HS-Kapitelstruktur Normvergleich</li>
+          <li><span class="anhang-tag">B</span>Schweizer Rechtsgrundlagen nach Thema</li>
+          <li><span class="anhang-tag">C</span>Pflichtdokumente-Minimalset IMS</li>
+          <li><span class="anhang-tag">D</span>Glossar IMS-Begriffe</li>
+          <li><span class="anhang-tag">E</span>Ressourcen CH (SNV, SUVA, BAFU…)</li>
+          <li><span class="anhang-tag">F</span>Normtext-Delta 2015→2026 (farbkodiert)</li>
+          <li><span class="anhang-tag">G</span>Fallbeispiel Muster AG — komplett ausgefüllt</li>
+          <li><span class="anhang-tag">H</span>Gefährdungsermittlung Branchenbeispiele</li>
+          <li><span class="anhang-tag">I</span>38 Musterfragen internes Audit</li>
+          <li><span class="anhang-tag">J</span>Mustervorlagen direkt verwendbar</li>
+          <li><span class="anhang-tag">K</span>Managementreview Musterprotokoll</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- UNTERSCHIED -->
+<section class="diff">
+  <div class="container">
+    <div class="section-label">Warum QUVERO</div>
+    <h2 class="section-title">Was diesen Leitfaden unterscheidet.</h2>
+    <p class="section-lead">Nicht noch ein generischer ISO-Guide. Sondern der erste, der für Schweizer Verhältnisse geschrieben wurde.</p>
+    <div class="diff-grid">
+      <div class="diff-card">
+        <div class="diff-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <div class="diff-title">Schweizer Rechtsrahmen — integriert</div>
+        <div class="diff-text">ArG, VUV, LRV, ChemV, VeVA, GSchG — nicht als Anhang, sondern dort wo sie in der Norm hingehören. Kapitel 6 allein ist mehr wert als die meisten Rechtsregister-Vorlagen.</div>
+      </div>
+      <div class="diff-card">
+        <div class="diff-icon">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </div>
+        <div class="diff-title">Aus der Auditorenperspektive</div>
+        <div class="diff-text">Jedes Kapitel endet mit der Frage, die der Auditor stellt. Was wird geprüft? Was sind die häufigsten Nichtkonformitäten? Das ist Wissen, das sonst im Audit-Raum bleibt.</div>
+      </div>
+      <div class="diff-card">
+        <div class="diff-icon">
+          <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        </div>
+        <div class="diff-title">Normrevisionen 2026 vollständig integriert</div>
+        <div class="diff-text">ISO 9001:2026 (Sept.) und ISO 14001:2026 (April) sind keine Fussnoten — sie sind der Grund, warum dieser Leitfaden jetzt erscheint. Anhang F zeigt das Delta farbkodiert.</div>
+      </div>
+      <div class="diff-card">
+        <div class="diff-icon">
+          <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        </div>
+        <div class="diff-title">Kein Handbuch-Fetisch</div>
+        <div class="diff-text">Der Leitfaden sagt explizit, was die Norm wirklich verlangt — und was nicht. ISO 9001:2026 hat keine Handbuchpflicht. Wer eines schreibt, tut es freiwillig. Das kostet Zeit.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AUTOR -->
+<section class="section">
+  <div class="container">
+    <div class="section-label">Über den Autor</div>
+    <h2 class="section-title">Geschrieben von jemandem, der auditiert.</h2>
+    <div class="autor-inner">
+      <div class="autor-avatar">SW</div>
+      <div>
+        <div class="autor-name">Stefan Wyss</div>
+        <div class="autor-title">Lead Auditor SQS | ISO 9001 · 14001 · 45001 · 13485</div>
+        <p class="autor-bio">Verantwortlicher für Qualitätsmanagement, Arbeitssicherheit und Umwelt bei einem Schweizer Industrieunternehmen. Lead-Auditor-Ausbildung bei SQS. Gründer von QUVERO GmbH, Grenchen. Ich schreibe aus der Praxis — nicht aus dem Lehrbuch.</p>
+        <div class="autor-tags">
+          <span class="tag">Schweizer Praxis</span>
+          <span class="tag">Lead Auditor SQS</span>
+          <span class="tag">ISO 9001 · 14001 · 45001</span>
+          <span class="tag">Grenchen, SO</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section faq">
+  <div class="container">
+    <div class="section-label">Häufige Fragen</div>
+    <h2 class="section-title">Was Sie noch wissen möchten.</h2>
+    <div class="faq-list">
+      <div class="faq-item">
+        <div class="faq-q">Erhalte ich das Update auf ISO 9001:2026 automatisch?</div>
+        <div class="faq-a">Ja. Käufer dieser Version erhalten das Update auf Version 2.0 kostenlos — voraussichtlich Anfang 2027, nach finaler Publikation von ISO 9001:2026. Sie werden per E-Mail informiert.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Für welche Unternehmensgrösse ist der Leitfaden geeignet?</div>
+        <div class="faq-a">Primär für <strong>Schweizer Produktions-KMU mit 20–200 Mitarbeitenden</strong>. Kleinere Betriebe können ihn ebenfalls nutzen — der Leitfaden zeigt, was das Minimum wirklich ist und was weggelassen werden kann.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Ersetzt der Leitfaden die ISO-Normen selbst?</div>
+        <div class="faq-a">Nein. Die Normen sind bei der <strong>Schweizerischen Normen-Vereinigung (SNV)</strong> zu beziehen. Dieser Leitfaden erklärt, was die Normen in der Praxis bedeuten — nicht die Normen selbst.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">In welchem Format erhalte ich die Dateien?</div>
+        <div class="faq-a">Der Leitfaden kommt als <strong>zwei Word-Dateien (.docx)</strong> — Teil 1 (Kap. 1–8) und Teil 2 (Kap. 9–13, Anhänge). Die Formulare als <strong>Excel-Mappe (.xlsx)</strong>. Alle Dateien sind bearbeitbar.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Gilt das Rückgaberecht auch für digitale Produkte?</div>
+        <div class="faq-a">Ja — über den Digistore24-Käuferschutz haben Sie <strong>14 Tage Rückgaberecht</strong>.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Ich brauche mehr als einen Leitfaden — bieten Sie auch Beratung an?</div>
+        <div class="faq-a">Ja. QUVERO bietet IMS-Implementierungsberatung und Audit-Vorbereitung für Schweizer KMU an. Kontaktieren Sie uns unter <a href="mailto:info@quvero.ch">info@quvero.ch</a>.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="cta-final">
+  <div class="container">
+    <div class="section-label">Jetzt starten</div>
+    <h2 class="section-title">ISO 14001:2026 ist da. ISO 9001:2026 kommt im September.</h2>
+    <p class="section-lead">Das Übergangsfenster ist offen. Wer jetzt beginnt, ist 2027 zertifiziert — nicht 2029 unter Zeitdruck.</p>
+    <div class="cta-actions">
+      <a href="https://www.digistore24.com/product/IHRE-BUNDLE-ID" class="btn-primary">Bundle kaufen — CHF 289</a>
+      <a href="mailto:info@quvero.ch" class="btn-secondary" style="border-color:rgba(255,255,255,0.3);color:white">Beratung anfragen</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">QUVERO</div>
+    <div class="footer-text">© 2026 QUVERO GmbH, Grenchen, Schweiz</div>
+    <div class="footer-links">
+      <a href="mailto:info@quvero.ch">Kontakt</a>
+      <a href="#">Impressum</a>
+      <a href="#">Datenschutz</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
